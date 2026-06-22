@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PaperQA2 runtime index
+workspace/
+
+# Personal papers (your research — keep private)
+papers/xuwei-bimo/
+papers/meduse-cascina/
+
+# Third-party cloned ARS skills
+.claude/skills/academic-research-skills/
+
+# Junction/symlink directories (don't work cross-platform, point to third-party code)
+.claude/skills/academic-paper/
+.claude/skills/academic-paper-reviewer/
+.claude/skills/academic-pipeline/
+.claude/skills/assumption-excavator/
+.claude/skills/competitor/
+.claude/skills/contrarian/
+.claude/skills/counterfactual-generator/
+.claude/skills/cross-pollinator/
+.claude/skills/deep-research/
+.claude/skills/dreamer/
+.claude/skills/empiricist/
+.claude/skills/ethicist/
+.claude/skills/heretic/
+.claude/skills/historian/
+.claude/skills/methodologist/
+.claude/skills/paradox-sifter/
+.claude/skills/pragmatist/
+.claude/skills/skeptic/
+.claude/skills/skill-academic-humanizer/
+.claude/skills/student/
+.claude/skills/theorist/
+
+# Sisyphus installed agents and skills (installed via npx skills add)
+.agents/
+skills/
+
+# Local machine-specific settings
+.claude/settings.local.json
+
+# PDF literature (each PDF has its own copyright)
+references/papers/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

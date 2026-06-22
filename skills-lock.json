@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "skills": {
+    "assumption-excavator": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/assumption-excavator/SKILL.md",
+      "computedHash": "f0bf35f3841c52796a6a86b343970280f1d74c916a4d698ebab68afc42c71c1e"
+    },
+    "competitor": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/competitor/SKILL.md",
+      "computedHash": "54c9ef714c5d652932e1c9ec077e6aeee6de19489bdf1f6bb66708a7b7798790"
+    },
+    "contrarian": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/contrarian/SKILL.md",
+      "computedHash": "770f717675abee6c076d102ba059318a885fc0af271b51e9515b5e20429f585a"
+    },
+    "counterfactual-generator": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/counterfactual-generator/SKILL.md",
+      "computedHash": "b4f43a5d2739f1f196af697855bbcf546673efdeed5e2b3d67fad4575a2b2f8f"
+    },
+    "cross-pollinator": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/cross-pollinator/SKILL.md",
+      "computedHash": "1ec693bba532f378b77088b98bd302aad8da722cfee4dd592ac8129b95664f81"
+    },
+    "dreamer": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/dreamer/SKILL.md",
+      "computedHash": "a1772469899cc4cc6eecb78b6bc1c1ea296693b35da303392330c88cef7e61b6"
+    },
+    "empiricist": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/empiricist/SKILL.md",
+      "computedHash": "e3f14b334e4a476b261ce5e5bb2f614133812f4afacf5924401f3d9c49ab3aa6"
+    },
+    "ethicist": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/ethicist/SKILL.md",
+      "computedHash": "3594dd4b146daa3be0805296fceca40cc6ccbd6e28174d353e2cac2faaf00395"
+    },
+    "heretic": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/heretic/SKILL.md",
+      "computedHash": "00840e935b19e6ac8cfb74f490d1cd4d3c2f41b22e9a048d555035baf7eaab12"
+    },
+    "historian": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/historian/SKILL.md",
+      "computedHash": "cd2dec8e437b567e36896361cc22c98640336518494e035913ffd4f6e61ae171"
+    },
+    "methodologist": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/methodologist/SKILL.md",
+      "computedHash": "deeb6d0268c85ce9c2cfdeacd0c920979cc93e72611ab0de62e5606fd995fc85"
+    },
+    "paradox-sifter": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/paradox-sifter/SKILL.md",
+      "computedHash": "921e16f5d01fb5d92bf3d25201584a8ddccfb7156267d37b8f72949d309c9e75"
+    },
+    "pragmatist": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/pragmatist/SKILL.md",
+      "computedHash": "a9446200ce58e920c5187371ffd7854c969278d44fc1894848510ea79e48cb0e"
+    },
+    "skeptic": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/skeptic/SKILL.md",
+      "computedHash": "e99ba1ceb46a799b02c7de738091fceeede7a671c0f5d2c9e0c2b1b118b76cf1"
+    },
+    "skill-academic-humanizer": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/skill-academic-humanizer/SKILL.md",
+      "computedHash": "de5eb28d5b17b64ed90ed63eea5e243cc68ceee6c4f012bc0f4f20a6ceb1d002"
+    },
+    "student": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/student/SKILL.md",
+      "computedHash": "2c2f7b6d029851626f5cfd444fbdbb61ea0a3f99f322a6576fed24a9e10794f5"
+    },
+    "theorist": {
+      "source": "argahv/sisyphus-academica",
+      "sourceType": "github",
+      "skillPath": "skills/theorist/SKILL.md",
+      "computedHash": "2e56a39fb1b94f1aa09f9867221c0c3454e78294445c928d0f7fe4b790f6e215"
+    }
+  }
+}
