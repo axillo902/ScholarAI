@@ -47,6 +47,9 @@ skills/
 # PDF literature (each PDF has its own copyright)
 references/papers/
 
+# Third-party MCP tools (cloned repos)
+tools/
+
 # OS files
 .DS_Store
 Thumbs.db

@@ -2,9 +2,9 @@
 
 ## 概述
 
-文献收集板块负责论文写作全流程中的文献发现、导入、筛选、存储、全文精读与真实性验证。它由三套工具协作驱动：**PaperQA2**（PDF 全文读取与证据提取）、**ARS 的 `deep-research` 技能**（13 个 Agent 中的 5 个专职文献工作）、**Sisyphus** 的跨学科检索代理，并通过 Material Passport 机制与后续的写作、审稿阶段无缝衔接。
+文献收集板块负责论文写作全流程中的文献搜索、发现、下载、导入、筛选、存储、全文精读与真实性验证。它由五套工具协作驱动：**Scholar MCP**（9源并发搜索）、**paper-fetch**（7源回退批量下载）、**PaperQA2**（PDF 全文读取与证据提取）、**ARS 的 `deep-research` 技能**（13 个 Agent 中的 5 个专职文献工作）、**Sisyphus** 的跨学科检索代理，并通过 Material Passport 机制与后续的写作、审稿阶段无缝衔接。
 
-**一句话定位：** 帮你从"我有一堆 PDF"走到"我有一份经过精读、证据可溯源、引用可信度明确的参考文献体系，可以直接用于写论文。"
+**一句话定位：** 从"一个研究问题"开始，到搜索→下载→精读→提取证据→形成经过验证的参考文献体系，直接用于写论文。
 
 ---
 
@@ -60,7 +60,62 @@
 
 ## 核心能力
 
-### 〇、PDF 全文读取与证据提取（PaperQA2）
+### 〇、文献搜索（Scholar MCP）
+
+文献收集的第一步：从关键词出发，在 9 个学术数据库中并发搜索，找到相关论文。
+
+```
+你的研究关键词
+    │
+    ▼
+Scholar MCP — 9源并发搜索
+    ├─ Semantic Scholar（全学科）
+    ├─ OpenAlex（全学科）
+    ├─ Crossref（全学科 DOI 元数据）
+    ├─ PubMed（生物医学）
+    ├─ arXiv（物理/CS/数学）
+    ├─ CORE（OA 全文库）
+    ├─ Europe PMC（生命科学）
+    ├─ DOAJ（OA 期刊目录）
+    └─ dblp（计算机科学）
+    │
+    ▼
+去重 + 4因子加权排序
+    ├─ 查询相关度（0-40）
+    ├─ 引用影响力（0-30）
+    ├─ 来源质量（0-10）
+    └─ 年份时效（0-15）
+    │
+    ▼
+输出：论文列表 + DOI + 摘要
+```
+
+### 一、文献下载（paper-fetch）
+
+拿到 DOI 后，通过 7 源回退链自动下载 PDF：
+
+```
+DOI 列表
+    │
+    ▼
+paper-fetch — 7源回退链
+    ├─ 1. Unpaywall（OA版本，全学科覆盖）
+    ├─ 2. Semantic Scholar
+    ├─ 3. arXiv
+    ├─ 4. PubMed Central
+    ├─ 5. bioRxiv / medRxiv
+    ├─ 6. 出版商直链（机构模式）
+    └─ 7. Sci-Hub 镜像（兜底）
+    │
+    ▼
+references/papers/ — PDF 自动命名入库
+```
+
+**特性：** 零依赖纯 Python、批量 DOI 文件输入、已下载自动跳过、SSRF 防护 + %PDF 魔数校验、可选的 Cloudflare 绕过。
+
+**安装位置：** `tools/paper-fetch/`，同时作为 Claude Code Skill 挂载到 `.claude/skills/paper-fetch/`。
+
+### 二、PDF 全文读取与证据提取（PaperQA2）
 
 这是 ScholarAI 文献板块最关键的能力——不只是知道论文的标题和摘要，而是**真正读完每篇论文的全文，从中提取出可以用于写作的具体证据**。
 
@@ -116,7 +171,7 @@ ARS 写作 Agent 读取 → 准确引用到论文正文中
 
 **注意：** PaperQA2 的定位是"读文献"而非"找文献"——你需要先有 PDF 文件。文献发现仍由 ARS 的检索能力负责。
 
-### 一、文献发现与检索
+### 三、文献发现与检索（ARS 4层递进）
 
 系统采用 **4 层递进检索策略**，由 `literature_strategist_agent` 编排：
 
@@ -129,7 +184,7 @@ ARS 写作 Agent 读取 → 准确引用到论文正文中
 
 **学科数据库映射：** 系统根据你的论文学科自动选择数据库。例如教育学会选 ERIC + JSTOR，医学选 PubMed + Cochrane，社会科学选 SSRN + Web of Science。未匹配到的学科走通用通道（Google Scholar + Scopus）。
 
-### 二、文献导入
+### 四、文献导入
 
 支持 3 种导入方式：
 
@@ -159,7 +214,7 @@ Obsidian Vault 中的文献笔记 → YAML frontmatter 解析 → obsidian.py �
 
 限制：仅支持拉丁字母文件名，不解析 PDF 正文内容。
 
-### 三、语料优先·缺漏补充 流程
+### 五、语料优先·缺漏补充 流程
 
 这是系统最核心的设计模式之一（v3.6.5+）：
 
@@ -188,7 +243,7 @@ Step 4: 合并 — final = 你的预筛文献 ∪ 外部检索补充
 3. 消费者 Agent 对语料只读，不得修改
 4. 语料解析失败时不崩溃，优雅降级为纯外部检索模式
 
-### 四、引用真实性验证
+### 六、引用真实性验证
 
 这是系统防幻觉的核心机制。**三层递进验证 + 四索引交叉核验：**
 
@@ -233,7 +288,7 @@ Tier 2: WebSearch 人工抽查
 - Zhao et al. (2026) 审计 250 万篇论文发现 2025 年单年 **14.7 万条幻觉引用**，bioRxiv→PMC 幻觉存活率 85.3%
 - ARS 的引用核验直接对标并响应了这一发现
 
-### 五、引用格式转换
+### 七、引用格式转换
 
 支持 6 种引用格式互转：
 
@@ -352,6 +407,14 @@ Tier 2: WebSearch 人工抽查
 
 | 文件 | 说明 |
 |------|------|
+| **Scholar MCP — 9源搜索 + AI分析** | |
+| `tools/Scholar-mcp/scholar_mcp_server.py` | MCP 服务器入口 |
+| `.mcp.json` | MCP 服务器配置（重启 Claude Code 后自动激活） |
+| [Scholar MCP GitHub](https://github.com/45645678a/Scholar-mcp) | 项目仓库 + 文档 |
+| **paper-fetch — DOI→PDF 批量下载** | |
+| `tools/paper-fetch/skills/paper-fetch/scripts/fetch.py` | 下载器脚本 |
+| `.claude/skills/paper-fetch/SKILL.md` | Claude Code Skill 定义 |
+| [paper-fetch GitHub](https://github.com/Agents365-ai/paper-fetch) | 项目仓库 + 文档 |
 | **PaperQA2（独立 Python 包）** | |
 | `pip show paper-qa` | PaperQA2 安装信息 |
 | [PaperQA2 GitHub](https://github.com/Future-House/paper-qa) | 项目仓库 + 文档 |

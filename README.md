@@ -1,6 +1,6 @@
 # ScholarAI — AI 辅助学术论文写作环境
 
-ScholarAI 是一套预配置的 AI 辅助学术写作工作台，面向中文学位论文和期刊投稿场景。它在 Claude Code 基础上集成了三套经过验证的开源学术工具——**PaperQA2**（PDF 全文读取与证据提取）、**ARS（Academic Research Skills）**（论文写作流水线）和 **Sisyphus Academica**（对抗审稿与质量闸门）——覆盖从文献精读、证据提取到选题、撰写、同行评审、修改润色的完整论文写作流程。
+ScholarAI 是一套预配置的 AI 辅助学术写作工作台，面向中文学位论文和期刊投稿场景。它在 Claude Code 基础上集成了五套经过验证的开源学术工具——**Scholar MCP**（多源搜索）、**paper-fetch**（批量下载）、**PaperQA2**（全文精读与证据提取）、**ARS（Academic Research Skills）**（论文写作流水线）和 **Sisyphus Academica**（对抗审稿与质量闸门）——覆盖从文献搜索、批量下载、全文精读到选题、撰写、同行评审、修改润色的完整论文写作流程。
 
 ## 核心理念
 
@@ -9,29 +9,66 @@ ScholarAI 是一套预配置的 AI 辅助学术写作工作台，面向中文学
 ## 技术架构
 
 ```
-┌──────────────────────────────────────────────────────┐
-│                     ScholarAI                         │
-│           三大引擎 · 10阶段流水线 · 16个命令            │
-├──────────────────────────────────────────────────────┤
-│                                                      │
-│  ┌────────────┐ ┌──────────┐ ┌──────────────────┐   │
-│  │  PaperQA2  │ │   ARS    │ │    Sisyphus      │   │
-│  │  8.4k ⭐   │ │ 6.4k ⭐  │ │    17 Skills     │   │
-│  │            │ │          │ │                  │   │
-│  │ PDF全文读取│ │ 13+12+7  │ │ 6 新颖性引擎     │   │
-│  │ 证据提取   │ │ +4 Agent │ │ 10 审稿人人格    │   │
-│  │ 引用锚点   │ │ 10阶段   │ │ 1 人性化工具     │   │
-│  │ 本地RAG    │ │ 流水线   │ │ 5 道质量闸门     │   │
-│  └────────────┘ └──────────┘ └──────────────────┘   │
-│        │              │               │              │
-│        ▼              ▼               ▼              │
-│  ┌────────────────────────────────────────────────┐  │
-│  │           完整论文写作工作流                      │  │
-│  │  读文献 → 提证据 → 写论文 → 审稿 → 改稿 → 终稿   │  │
+┌──────────────────────────────────────────────────────────────┐
+│                         ScholarAI                             │
+│           五大引擎 · 10阶段流水线 · 16个命令                    │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│  搜索+下载层：                                                │
+│  ┌─────────────────┐  ┌─────────────────┐                    │
+│  │  Scholar MCP     │  │  paper-fetch    │                    │
+│  │  9源并发搜索     │  │  7源回退下载     │                    │
+│  │  AI全文分析      │  │  含Sci-Hub兜底   │                    │
+│  └─────────────────┘  └─────────────────┘                    │
+│            │                    │                             │
+│  精读+写作+审稿层：                                           │
+│  ┌────────────┐ ┌──────────┐ ┌──────────────────┐            │
+│  │  PaperQA2  │ │   ARS    │ │    Sisyphus      │            │
+│  │  8.4k ⭐   │ │ 6.4k ⭐  │ │    17 Skills     │            │
+│  │            │ │          │ │                  │            │
+│  │ PDF全文读取│ │ 13+12+7  │ │ 6 新颖性引擎     │            │
+│  │ 证据提取   │ │ +4 Agent │ │ 10 审稿人人格    │            │
+│  │ 引用锚点   │ │ 10阶段   │ │ 1 人性化工具     │            │
+│  │ 本地RAG    │ │ 流水线   │ │ 5 道质量闸门     │            │
+│  └────────────┘ └──────────┘ └──────────────────┘            │
+│        │              │               │                      │
+│        ▼              ▼               ▼                      │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │           完整论文写作工作流                              │  │
+│  │  搜索 → 下载 → 读文献 → 提证据 → 写论文 → 审稿 → 终稿    │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+```
 │  └────────────────────────────────────────────────┘  │
 │                                                      │
 └──────────────────────────────────────────────────────┘
 ```
+
+### Scholar MCP — 多源学术搜索与 AI 分析
+
+9 源并发学术搜索引擎 + 批量下载 + AI 全文分析 + 引文图谱。通过 `.mcp.json` 接入 Claude Code，重启后自动激活。
+
+**搜索源（9个，无需 API Key）：**
+Semantic Scholar、OpenAlex、Crossref、PubMed、arXiv、CORE、Europe PMC、DOAJ、dblp
+
+**MCP 工具（5个）：**
+
+| 工具 | 功能 |
+|------|------|
+| `paper_search` | 9源并发搜索，4因子加权排序（相关性+引用+来源+时效） |
+| `paper_download` | 多源下载：Unpaywall → Publisher OA → arXiv → Sci-Hub → scidownl |
+| `paper_batch_download` | 按 DOI 列表批量下载 |
+| `paper_ai_analyze` | 下载PDF → 提取全文 → 发送到任意 OpenAI 兼容 API 分析 |
+| `paper_citation_graph` | 生成 Mermaid 引文/参考文献网络图 |
+
+### paper-fetch — DOI → PDF 批量下载器
+
+零依赖纯 Python，7 源回退链，Agent 原生设计。已作为 Claude Code Skill 安装（`.claude/skills/paper-fetch/`）。
+
+**回退链：** Unpaywall → Semantic Scholar → arXiv → PubMed Central → bioRxiv/medRxiv → 出版商直链 → Sci-Hub 镜像
+
+**特性：** 批量下载、标题→DOI 自动解析、已下载自动跳过、SSRF 防护 + %PDF 魔数校验、稳定 JSON 输出。
 
 ### PaperQA2 — 文献全文读取与证据提取（v2026.3.18）
 
@@ -99,8 +136,14 @@ ICLR 顶会发表，科学文献 RAG 的金标准。8.4k GitHub Stars，FutureHo
 git clone <your-repo-url> ScholarAI
 cd ScholarAI
 
-# 2. 安装 PaperQA2 — PDF 全文读取与证据提取
+# 2. 安装资料收集工具 — 搜索 + 批量下载
 pip install paper-qa
+git clone https://github.com/Agents365-ai/paper-fetch.git tools/paper-fetch
+git clone https://github.com/45645678a/Scholar-mcp.git tools/Scholar-mcp
+cd tools/Scholar-mcp && pip install -r requirements.txt && cd ../..
+mkdir -p .claude/skills/paper-fetch/scripts
+cp -r tools/paper-fetch/skills/paper-fetch/SKILL.md .claude/skills/paper-fetch/
+cp -r tools/paper-fetch/skills/paper-fetch/scripts/* .claude/skills/paper-fetch/scripts/
 
 # 3. 安装 Sisyphus 技能包（约 30 秒）
 npx skills add argahv/sisyphus-academica
@@ -128,10 +171,16 @@ copy academic-research-skills\commands\*.md ..\commands\
 # 验证 PaperQA2
 python -c "import paperqa; print('PaperQA2', paperqa.__version__)"
 
-# 验证技能已加载（应看到 22+ 个技能目录）
+# 验证 paper-fetch
+python tools/paper-fetch/skills/paper-fetch/scripts/fetch.py --help
+
+# 验证 Scholar MCP
+python tools/Scholar-mcp/scholar_mcp_server.py --help
+
+# 验证技能已加载
 ls .claude/skills/
 
-# 验证命令可用（应看到 16 个 .md 文件）
+# 验证命令可用
 ls .claude/commands/
 ```
 
@@ -241,6 +290,7 @@ ls .claude/commands/
 ScholarAI/
 ├── README.md                  # 项目文档（本文件）
 ├── CLAUDE.md                  # Claude Code 项目配置（Agent 自动读取）
+├── .mcp.json                  # MCP 服务器配置（Scholar MCP 等）
 │
 ├── docs/
 │   └── literature-collection.md  # 文献收集板块详细文档
@@ -253,22 +303,20 @@ ScholarAI/
 │   │   └── final/             # 终稿输出
 │   │
 │   ├── xuwei-bimo/            # 示例：徐渭笔墨语言研究
-│   │   ├── background.md
-│   │   ├── notes/
-│   │   ├── drafts/
-│   │   └── final/
-│   │
-│   └── <你的论文>/            # 每篇论文独立目录，互不干扰
+│   └── meduse-cascina/        # 示例：籍里科与米开朗琪罗
+│
+├── tools/                     # 第三方开源工具
+│   ├── paper-fetch/           # DOI→PDF 批量下载器
+│   └── Scholar-mcp/           # 9源学术搜索 MCP 服务器
+│
+├── scripts/
+│   └── query_papers.py        # PaperQA2 本地文献查询工具
 │
 ├── references/                # 跨论文共享资源
 │   ├── papers/                # 共享 PDF 文献库（只存一份，所有论文共用）
 │   ├── notes/                 # 跨论文通用文献笔记
-│   │   └── README.md          # 笔记模板
 │   ├── examples/              # 写作范例（用于风格校准）
 │   └── templates/             # 论文模板
-│
-├── scripts/
-│   └── query_papers.py        # PaperQA2 本地文献查询工具
 │
 ├── .claude/                   # 技能和命令（所有论文共享）
 │   ├── commands/              # 16 个 Slash 命令
@@ -303,17 +351,19 @@ cp -r papers/_template papers/你的论文名
 ```
 Step 1: 填写 background.md（研究主题、问题、对象、理论框架）
            ↓
-Step 2: 文献精读 — PaperQA2 读取 PDF 全文 → 提取证据 → 生成结构化笔记
+Step 2: 文献搜索 — Scholar MCP 9源并发搜索 → 返回论文列表+DOI
            ↓
-Step 3: 生成大纲 → 6 章结构
+Step 3: 批量下载 — paper-fetch 7源回退下载 PDF → references/papers/
            ↓
-Step 4: 撰写样章 → ~1500 字艺术史分析（引用来自真实文献证据）
+Step 4: 文献精读 — PaperQA2 读取 PDF 全文 → 提取证据 → 生成结构化笔记
            ↓
-Step 5: AI 检测 → AIGC 风险评级：低（<15%），全部通过
+Step 5: 生成大纲 → 6 章结构
            ↓
-Step 6: 四角色审稿 → 综合 7.7/10，4 条修改建议，PASS
+Step 6: 撰写样章 → 引用来自真实文献证据
            ↓
-Step 7: 引用核验 → 6/6 引用可查证，全部通过
+Step 7: 多角色审稿 → 综合评分，修改建议，PASS/REVISE
+           ↓
+Step 8: 引用核验 → 四索引交叉验证
 ```
 
 完整产出见 `workspace/` 目录。

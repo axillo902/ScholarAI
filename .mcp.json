@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "scholar-mcp": {
+      "command": "python",
+      "args": ["tools/Scholar-mcp/scholar_mcp_server.py"],
+      "env": {
+        "SCHOLAR_CACHE_DIR": ".cache/scholar-mcp",
+        "SCHOLAR_DOWNLOAD_DIR": "references/papers"
+      }
+    }
+  }
+}
